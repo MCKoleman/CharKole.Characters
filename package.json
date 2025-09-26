@@ -1,0 +1,18 @@
+{
+	"name": "com.mckoleman.charkole.characters",
+	"version": "0.1.0",
+	"displayName": "CharKole Characters",
+	"description": "Package for creating composable characters with movement controllers. Part of the CharKole package group.",
+	"unity": "6000.0",
+	"author": {
+		"name": "MCKoleman",
+		"url": "https://www.youtube.com/@MCKoleman"
+	},
+	"samples": [
+		{
+			"displayName": "Sample Usage",
+			"description": "Contains a sample of how to extend the classes from this package.",
+			"path": "Samples~/Samples"
+		}
+	]
+}
