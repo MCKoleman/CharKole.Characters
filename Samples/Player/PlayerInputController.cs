@@ -16,5 +16,14 @@ namespace CharKole.Characters.Samples
         {
 
         }
+
+        public override void HandleLookInput(InputAction.CallbackContext context)
+        {
+            if (!Services.GameManager.IsGameFocused)
+            {
+                return;
+            }
+            base.HandleLookInput(context);
+        }
     }
 }

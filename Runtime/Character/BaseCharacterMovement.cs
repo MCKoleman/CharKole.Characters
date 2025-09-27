@@ -10,7 +10,7 @@ namespace CharKole.Characters
         [SerializeField]
         protected Vector3 movementDir;
         [SerializeField]
-        protected Vector2 lookDir;
+        protected Vector3 lookDir;
         [SerializeField]
         protected bool isJumping;
         [SerializeField]
@@ -22,61 +22,70 @@ namespace CharKole.Characters
 
         private void FixedUpdate()
         {
+            HandleLook();
             HandleMovement();
         }
 
-        public virtual Vector3 HandleMovement()
+        protected virtual Vector3 HandleMovement()
         {
-            if (rb == null) return Vector3.zero;
+            if (!rb)
+            {
+                return Vector3.zero;
+            }
 
             Vector3 movement = GetMovement();
             rb.linearVelocity = movement;
             return movement;
         }
 
-        public void SetMovementDirection(Vector2 dir)
+        protected virtual void HandleLook()
         {
-            movementDir = new Vector3(dir.x, 0, dir.y);
+
         }
 
-        public void SetLookDirection(Vector2 dir)
+        public void SetMovementDirection(Vector3 dir)
         {
-            lookDir = dir;
+            movementDir = new Vector3(dir.x, 0.0f, dir.y);
         }
 
-        public void StartCrouch()
+        public void SetLookDirection(Vector3 dir)
+        {
+            lookDir = new Vector3(Utils.ClampXRotation(dir.x), dir.y, 0.0f);
+        }
+
+        public virtual void StartCrouch()
         {
             isCrouching = true;
         }
 
-        public void EndCrouch()
+        public virtual void EndCrouch()
         {
             isCrouching = false;
         }
 
-        public void StartJump()
+        public virtual void StartJump()
         {
             isJumping = true;
         }
 
-        public void EndJump()
+        public virtual void EndJump()
         {
             isJumping = false;
         }
 
-        public void StartSprint()
+        public virtual void StartSprint()
         {
             isSprinting = true;
         }
 
-        public void EndSprint()
+        public virtual void EndSprint()
         {
             isSprinting = false;
         }
 
-        private Vector3 GetMovement()
+        protected virtual Vector3 GetMovement()
         {
-            return this.transform.TransformDirection(movementDir * moveSpeed);
+            return this.transform.TransformDirection(movementDir.normalized * moveSpeed);
         }
     }
 

@@ -23,17 +23,17 @@ namespace CharKole.Characters.FPS
             }
         }
 
-        public void HandleMoveInput(InputAction.CallbackContext context)
+        public virtual void HandleMoveInput(InputAction.CallbackContext context)
         {
             character.MovementBase.SetMovementDirection(context.ReadValue<Vector2>());
         }
 
-        public void HandleLookInput(InputAction.CallbackContext context)
+        public virtual void HandleLookInput(InputAction.CallbackContext context)
         {
-            character.MovementBase.SetMouseLookPos(context.ReadValue<Vector2>());
+            character.MovementBase.SetLookDelta(context.ReadValue<Vector2>());
         }
 
-        public void HandleCrouchInput(InputAction.CallbackContext context)
+        public virtual void HandleCrouchInput(InputAction.CallbackContext context)
         {
             if (context.performed)
             {
@@ -45,7 +45,7 @@ namespace CharKole.Characters.FPS
             }
         }
 
-        public void HandleJumpInput(InputAction.CallbackContext context)
+        public virtual void HandleJumpInput(InputAction.CallbackContext context)
         {
             if (context.performed)
             {
@@ -57,7 +57,7 @@ namespace CharKole.Characters.FPS
             }
         }
 
-        public void HandleSprintInput(InputAction.CallbackContext context)
+        public virtual void HandleSprintInput(InputAction.CallbackContext context)
         {
             if (context.performed)
             {

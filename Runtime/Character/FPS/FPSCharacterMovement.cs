@@ -8,27 +8,41 @@ namespace CharKole.Characters.FPS
         [SerializeField]
         protected Camera viewCamera;
         [SerializeField]
-        protected float lookSpeed = 5.0f;
+        protected Vector3 lookDelta;
+        [SerializeField]
+        protected float lookSpeedX = 5.0f;
+        [SerializeField]
+        protected float lookSpeedY = 20.0f;
 
-        public override Vector3 HandleMovement()
+        protected override Vector3 HandleMovement()
         {
-            Vector3 movement = base.HandleMovement();
-            
-            if (!viewCamera)
-            {
-                return movement;
-            }
-
-            viewCamera.transform.position = rb.transform.position + movement;
-            viewCamera.transform.rotation = Quaternion.Euler(lookDir.x, lookDir.y, 0);
-
-            return movement;
+            return base.HandleMovement();
         }
 
-        public void SetMouseLookPos(Vector2 mousePos)
+        protected override void HandleLook()
         {
-            Vector2 newDir = new(Mathf.Clamp(lookDir.x - mousePos.y * lookSpeed, -89.9f, 89.9f), lookDir.y + mousePos.x * lookSpeed);
-            this.SetLookDirection(newDir);
+            base.HandleLook();
+
+            if (!viewCamera)
+            {
+                return;
+            }
+
+            SetLookDirection(viewCamera.transform.localEulerAngles + lookDelta * Time.fixedDeltaTime);
+            viewCamera.transform.localEulerAngles = lookDir;
+        }
+
+        protected override Vector3 GetMovement()
+        {
+            Vector3 movement = viewCamera.transform.forward * movementDir.z + viewCamera.transform.right * movementDir.x;
+            movement.y = 0.0f;
+            movement = movement.normalized * moveSpeed;
+            return this.transform.TransformDirection(movement);
+        }
+
+        public void SetLookDelta(Vector2 inputDelta)
+        {
+            lookDelta = new(-inputDelta.y * lookSpeedY, inputDelta.x * lookSpeedX, 0.0f);
         }
     }
 
