@@ -19,7 +19,7 @@ namespace CharKole.Characters.Samples
                     return character;
                 }
             }
-            return new CharData();
+            return null;
         }
     }
 }

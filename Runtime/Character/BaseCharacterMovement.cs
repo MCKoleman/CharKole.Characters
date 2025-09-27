@@ -78,22 +78,6 @@ namespace CharKole.Characters
         {
             return this.transform.TransformDirection(movementDir * moveSpeed);
         }
-
-        protected Rigidbody GetRigidbody()
-        {
-            // If the rigidbody was set manually, don't search for it
-            if (rb != null) return rb;
-
-            // Get rigidbody on this object
-            Rigidbody tempRb = GetComponent<Rigidbody>();
-
-            // If there is no rigidbody on this object, search children
-            if (tempRb == null)
-            {
-                tempRb = GetComponentInChildren<Rigidbody>();
-            }
-            return tempRb;
-        }
     }
 
     public abstract class BaseCharacterMovement<T, D> : BaseCharacterMovement, ICharacterDataComponent<T, D>
@@ -104,7 +88,10 @@ namespace CharKole.Characters
         {
             this.moveSpeed = charData.moveSpeed;
             
-            rb = GetRigidbody();
+            if (rb == null)
+            {
+                rb = Utils.GetComponent<Rigidbody>(this.gameObject);
+            }
         }
     }
 }

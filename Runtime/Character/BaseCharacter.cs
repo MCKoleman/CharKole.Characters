@@ -10,7 +10,7 @@ namespace CharKole.Characters
         public abstract M MovementBase { get; }
     }
 
-    public abstract class BaseCharacter<T, D, H, M> : BaseCharacter<M>
+    public abstract class BaseCharacter<T, D, H, M> : BaseCharacter<M>, ICharacterDataComponent<T, D>
         where T : Enum
         where D : BaseCharacterData<T>
         where H : BaseCharacterHealth, ICharacterDataComponent<T, D>
@@ -38,11 +38,13 @@ namespace CharKole.Characters
             health = this.GetComponent<H>();
             movement = this.GetComponent<M>();
 
-            InitComponents(GetData());
+            Init(GetData());
         }
 
-        private void InitComponents(D data)
+        public void Init(D data)
         {
+            Debug.Log("BaseCharacter Init");
+
             if (health != null)
             {
                 health.Init(data);

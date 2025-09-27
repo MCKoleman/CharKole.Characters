@@ -33,16 +33,6 @@ namespace CharKole.Characters.FPS
             character.MovementBase.SetMouseLookPos(context.ReadValue<Vector2>());
         }
 
-        public void HandleInteractInput(InputAction.CallbackContext context)
-        {
-
-        }
-
-        public void HandleAttackInput(InputAction.CallbackContext context)
-        {
-
-        }
-
         public void HandleCrouchInput(InputAction.CallbackContext context)
         {
             if (context.performed)

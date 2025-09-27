@@ -13,6 +13,11 @@ namespace CharKole.Characters.FPS
         public override Vector3 HandleMovement()
         {
             Vector3 movement = base.HandleMovement();
+            
+            if (!viewCamera)
+            {
+                return movement;
+            }
 
             viewCamera.transform.position = rb.transform.position + movement;
             viewCamera.transform.rotation = Quaternion.Euler(lookDir.x, lookDir.y, 0);
@@ -33,14 +38,18 @@ namespace CharKole.Characters.FPS
     {
         public void Init(D charData)
         {
+            Debug.Log($"[FPSCharacterMovement]: Init");
             this.moveSpeed = charData.moveSpeed;
 
-            rb = GetRigidbody();
+            if (!rb)
+            {
+                rb = Utils.GetComponent<Rigidbody>(this.gameObject);
+            }
 
             // Only search for a camera if it wasn't explicitly defined
-            if (viewCamera == null)
+            if (!viewCamera)
             {
-                viewCamera = this.GetComponentInChildren<Camera>();
+                viewCamera = Utils.GetComponent<Camera>(this.gameObject);
             }
         }
     }
